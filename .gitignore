@@ -1,0 +1,4 @@
+scenes/*/work/
+scenes/*/check.png
+__pycache__/
+.DS_Store

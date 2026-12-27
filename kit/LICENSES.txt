@@ -1,0 +1,11 @@
+What is in this folder that somebody else made
+
+motions/UAL1_Standard.glb   Universal Animation Library, Standard, by Quaternius. CC0 (public domain).
+                            https://quaternius.com   Text: motions/LICENSE-Quaternius-CC0.txt
+fonts/ArchivoBlack-Regular  Archivo Black, by The Archivo Black Project Authors. SIL Open Font License 1.1.
+                            Text: fonts/OFL-ArchivoBlack.txt
+
+The people, pets, places, sounds and code were made for this kit and are shared under the
+GNU GPL, version 3 or later (see LICENSE). Blender is not in here.
+
+The cartoons you make are yours.

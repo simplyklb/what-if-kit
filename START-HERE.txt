@@ -1,0 +1,42 @@
+MAKE YOUR OWN "WHAT IF..." CARTOON
+
+You need two free downloads and a Claude plan that includes Claude Code.
+
+1. BLENDER draws the cartoon. Get version 5.2 from
+   https://www.blender.org/download/
+   and install it with the normal settings. You never have to open it.
+
+2. CLAUDE writes and stages it. Get the desktop app from
+   https://claude.com/download
+   and sign in. On Windows, if it asks for "Git", install it from
+   https://git-scm.com/downloads/win with the normal settings, then
+   close Claude and open it again.
+
+3. GET THE FOLDER. In Claude, open the "Code" tab. Choose "Local", then
+   "Select folder", and pick your Documents folder. Then type:
+
+      Download https://github.com/simplyklb/what-if-kit into a new folder here called What If Kit
+
+   (Or do it by hand: on the GitHub page press the green "Code" button,
+   then "Download ZIP", and unzip it.)
+
+4. Start a new chat in the "Code" tab, choose "Select folder" again, and
+   pick the What If Kit folder.
+
+5. Type your idea. For example:
+
+      What if your shoes got tired of you?
+
+   Claude may ask if it can run Blender. That is this kit working.
+   It shows you a sheet of pictures first. Say what you want changed
+   in your own words. When you like it, say "make the film".
+
+Your cartoon will be in  scenes / (its name) / film.mp4
+
+GOOD TO KNOW
+- Blender asks for a 64-bit computer with 8 GB of memory and a graphics
+  card with 2 GB. An older computer works more slowly: a 15 second
+  cartoon can take a good while.
+- There is no music in here. Put a song you are allowed to use in your
+  cartoon's folder and tell Claude to use it.
+- To hear or see an example first, open  scenes / alarm-clock / film.mp4
