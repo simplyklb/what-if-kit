@@ -53,7 +53,16 @@ def draw_words(F, folder): # every bubble and title is one see-through picture
     for _, q, _, s in snd:
         if q is None: print('KIT: missing sound', s)
     json.dump(dict(words=L, sounds=[x[:3] for x in snd if x[1]], music=[os.path.join(HOME, F.tune[0]), F.tune[1]] if F.tune else None, last=F.last, end=F.end), open(os.path.join(folder, 'plan.json'), 'w'))
-def copy(*a): return subprocess.Popen([bpy.app.binary_path, '-b', '--factory-startup', '--disable-autoexec', '-P', os.path.abspath(__file__), '--', HOME, *map(str, a)], stdout=open(os.path.join(WORK, f'log-{a[0]}-{a[1]}.txt'), 'w'), stderr=subprocess.STDOUT)
+def ram_gb():
+    """the computer's memory in GB (Mac, Linux, Windows); 8 if it can't be read"""
+    try: return os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES') / 2 ** 30
+    except (ValueError, OSError, AttributeError):
+        try:
+            import ctypes
+            class M(ctypes.Structure): _fields_ = [('l', ctypes.c_ulong), ('m', ctypes.c_ulong)] + [(f'x{i}', ctypes.c_ulonglong) for i in range(7)]
+            m = M(); m.l = ctypes.sizeof(M); ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)); return m.x0 / 2 ** 30
+        except Exception: return 8.0
+def copy(*a): return subprocess.Popen([os.environ.get('KIT_BLENDER') or bpy.app.binary_path, '-b', '--factory-startup', '--disable-autoexec', '-P', os.path.abspath(__file__), '--', HOME, *map(str, a)], stdout=open(os.path.join(WORK, f'log-{a[0]}-{a[1]}.txt'), 'w'), stderr=subprocess.STDOUT)
 def wait(P):
     [p.wait() for p in P]; bad = [f for f in glob.glob(os.path.join(WORK, 'log-*.txt')) if 'Traceback' in open(f, encoding='utf-8', errors='replace').read()]
     if bad: print(open(bad[0], encoding='utf-8', errors='replace').read()[-2500:]); print('KIT: something in scene.py needs fixing, see above'); sys.exit(1)
@@ -103,7 +112,7 @@ elif MODE == 'stills':
     F, W = load(); draw(F, True)
     for t in picks(F)[int(A[2])::int(A[3])]: k = max(1, min(F.last, round(t * 24) + 1)); F.S.frame_set(k); F.S.camera = F.cams[F.shot_at((k - 1) / 24)]; F.S.render.filepath = os.path.join(WORK, f'c_{round(t * 100):05d}.png'); bpy.ops.render.render(write_still=True)
 else:
-    t0 = time.time(); os.makedirs(WORK, exist_ok=True); [os.remove(f) for f in glob.glob(os.path.join(WORK, 'log-*.txt'))]; N = int(A[2]) if len(A) > 2 else max(1, min(4, (os.cpu_count() or 4) // 3))
+    t0 = time.time(); os.makedirs(WORK, exist_ok=True); [os.remove(f) for f in glob.glob(os.path.join(WORK, 'log-*.txt'))]; N = min(int(A[2]) if len(A) > 2 else min(4, (os.cpu_count() or 4) // 3), int(ram_gb() // 3), 8); N = max(1, N)  # about 3 GB a Blender, never more than 8
     assert MODE in ('check', 'film', 'words'), 'say check, film or words'
     if MODE == 'check': [os.remove(f) for f in glob.glob(os.path.join(WORK, 'c_*.png')) + glob.glob(os.path.join(HOME, 'check.png'))]; P = [copy('stills', i, N) for i in range(N)]
     F, W = load(); T = picks(F); last = F.last
